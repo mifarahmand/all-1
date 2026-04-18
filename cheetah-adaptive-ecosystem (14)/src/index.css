@@ -1,0 +1,125 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Core Colors */
+  --color-primary: #7C3AED; /* Vibrant Violet */
+  --color-primary-hover: #6D28D9;
+  --color-accent: #A3E635; /* Cyber Lime - slightly more saturated */
+  --color-success: #A3E635;
+  --color-warning: #FBBF24;
+  --color-danger: #F43F5E; /* Rose Red */
+  --color-cherry: #F43F5E;
+  --color-aura: #8B5CF6;
+  
+  /* Theme Semantic Colors - Light Mode (More contrast) */
+  --color-bg-main: #F1F5F9;
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #E2E8F0;
+  --color-text-main: #0F172A;
+  --color-text-secondary: #475569;
+  --color-border-subtle: rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  body {
+    font-family: "Vazirmatn", sans-serif;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --color-bg-main: #020617; /* Deeper Dark */
+    --color-bg-card: #0F172A;
+    --color-bg-sidebar: #020617;
+    --color-text-main: #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  }
+
+  .dark .glass {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(109, 40, 217, 0.2);
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 15px rgba(143, 0, 255, 0.2);
+  }
+
+  .cyber-glow-hover:hover {
+    box-shadow: 0 0 25px rgba(143, 0, 255, 0.4);
+  }
+
+  .cyber-glow-lime {
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
+  }
+
+  .glitch-hover:active {
+    animation: glitch 0.1s cubic-bezier(.25,.46,.45,.94) both infinite;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.animate-glitch {
+  animation: glitch 0.2s ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: #8F00FF;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CCFF00;
+}

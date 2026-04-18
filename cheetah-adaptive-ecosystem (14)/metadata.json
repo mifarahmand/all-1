@@ -1,0 +1,6 @@
+{
+  "name": "Cheetah Adaptive Ecosystem",
+  "description": "A high-tech, futuristic adaptive learning ecosystem powered by the Cheetah-X cyber-mascot and Formula Z engine.",
+  "requestFramePermissions": ["screen-wake-lock"],
+  "majorCapabilities": []
+}
